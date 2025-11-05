@@ -1,0 +1,104 @@
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(180deg, #0a1f44, #09192f);
+  color: #fff;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #12254a;
+  padding: 15px 30px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  background: #1a61ad;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+nav a:hover {
+  background: #14508d;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+}
+
+.profile-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.profile-card .avatar img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid #1a61ad;
+}
+
+.profile-card h2 {
+  margin: 10px 0 5px;
+  font-size: 1.5rem;
+}
+
+.profile-card .role {
+  color: #9dc6ff;
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+
+.profile-card .info p {
+  margin: 6px 0;
+  font-size: 0.9rem;
+}
+
+.actions {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-block;
+  background: #1a61ad;
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn:hover {
+  background: #14508d;
+}
+
+.btn.secondary {
+  background: #2e3e5c;
+}
+
+.btn.secondary:hover {
+  background: #25324a;
+}

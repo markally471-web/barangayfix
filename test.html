@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BarangayFix — Report Local Problems</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Forgot password modal */
+    #forgot-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    #forgot-modal.open {
+      display: flex;
+    }
+    #forgot-modal .forgot-panel {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      width: 320px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 0.25s ease;
+    }
+    #forgot-modal .forgot-panel h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+    #forgot-modal .forgot-panel p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    #forgot-modal input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    #forgot-modal button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #send-reset {
+      background: #2563eb;
+      color: white;
+    }
+    #close-forgot {
+      background: #ccc;
+      margin-left: 6px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#"><b>BarangayFix</b></a>
+      <nav class="nav">
+        <button id="btn-login" class="btn btn-ghost">Log in</button>
+        <button id="btn-register" class="btn">Register</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main">
+    <section class="hero">
+      <h1>Report problems in your barangay — fast and simple</h1>
+      <p class="muted">Create an account to file complaints, follow up on requests, and communicate with barangay staff.</p>
+      <div class="hero-actions">
+        <button id="cta-register" class="btn btn-lg">Get started</button>
+        <a href="#complaints" class="link muted">View public reports</a>
+      </div>
+    </section>
+
+    <section id="complaints" class="card-list">
+      <h2>Public Reports</h2>
+      <div class="list-empty">
+        <svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2L2 7v6c0 5 9 9 10 9s10-4 10-9V7L12 2z"
+            fill="none" stroke="currentColor" stroke-width="1.2"
+            stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <p>No complaints or requests yet.</p>
+        <small class="muted">Be the first to report something important in your community.</small>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <h3>How it works</h3>
+      <ol>
+        <li>Register an account and log in.</li>
+        <li>Submit a report with description and photo.</li>
+        <li>Wait for the review and status update.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> BarangayFix · Built for local communities</p>
+    </div>
+  </footer>
+
+  <!-- ✅ LOGIN / REGISTER MODAL -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+      <div class="modal-body">
+        <div class="tabs">
+          <button id="tab-login" class="tab active">Log in</button>
+          <button id="tab-register-panel" class="tab">Register</button>
+        </div>
+
+        <!-- ✅ LOGIN FORM -->
+        <form id="form-login" class="form" method="POST" action="login.php" autocomplete="on">
+          <h4 id="modal-title">Log in to BaranggayFix</h4>
+          <label>Email
+            <input type="email" name="email" required placeholder="Enter your email">
+          </label>
+          <label>Password
+            <input type="password" name="password" required placeholder="Enter your password">
+          </label>
+          <div class="form-row">
+            <button type="submit" class="btn">Log in</button>
+            <button type="button" id="forgot" class="btn btn-ghost">Forgot?</button>
+          </div>
+        </form>
+
+        <!-- ✅ REGISTER FORM -->
+        <form id="form-register" class="form hidden" method="POST" action="register.php">
+          <h4>Create an account</h4>
+          <label>Full name
+            <input type="text" name="fullname" required placeholder="Your full name">
+          </label>
+          <label>Email
+            <input type="email" name="email" required placeholder="Enter your email">
+          </label>
+          <label>Password
+            <input type="password" id="reg-password" name="password" required minlength="6" placeholder="At least 6 characters">
+          </label>
+          <label>Confirm Password
+            <input type="password" id="reg-confirm-password" name="confirm_password" required minlength="6" placeholder="Re-enter password">
+          </label>
+          <label>Address
+            <input type="text" name="address" placeholder="e.g., San Dionisio">
+          </label>
+          <div class="form-row">
+            <button type="submit" class="btn">Register</button>
+            <button type="button" id="cancel-register" class="btn btn-ghost">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ FORGOT PASSWORD MODAL -->
+  <div id="forgot-modal">
+    <div class="forgot-panel">
+      <h3>Forgot Password?</h3>
+      <p>Enter your registered email address and we'll send reset instructions.</p>
+      <input type="email" id="forgot-email" placeholder="Enter your email" required>
+      <div>
+        <button id="send-reset">Send Reset Link</button>
+        <button id="close-forgot">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const modal = document.getElementById('modal');
+      const btnLogin = document.getElementById('btn-login');
+      const btnRegister = document.getElementById('btn-register');
+      const btnCtaRegister = document.getElementById('cta-register');
+      const closeBtn = document.getElementById('modal-close');
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register-panel');
+      const formLogin = document.getElementById('form-login');
+      const formRegister = document.getElementById('form-register');
+      const regPassword = formRegister.querySelector('input[name="password"]');
+      const regConfirmPassword = formRegister.querySelector('input[name="confirm_password"]');
+      const forgotModal = document.getElementById('forgot-modal');
+      const forgotBtn = document.getElementById('forgot');
+      const closeForgot = document.getElementById('close-forgot');
+      const sendReset = document.getElementById('send-reset');
+
+      function openModal(showRegister){
+        modal.setAttribute('aria-hidden','false');
+        modal.classList.add('open');
+        if(showRegister) showRegisterTab(); else showLoginTab();
+      }
+      function closeModal(){
+        modal.setAttribute('aria-hidden','true');
+        modal.classList.remove('open');
+      }
+      function showLoginTab(){
+        tabLogin.classList.add('active');
+        tabRegister.classList.remove('active');
+        formLogin.classList.remove('hidden');
+        formRegister.classList.add('hidden');
+      }
+      function showRegisterTab(){
+        tabRegister.classList.add('active');
+        tabLogin.classList.remove('active');
+        formRegister.classList.remove('hidden');
+        formLogin.classList.add('hidden');
+      }
+
+      // Forgot modal
+      forgotBtn.onclick = () => { forgotModal.classList.add('open'); };
+      closeForgot.onclick = () => { forgotModal.classList.remove('open'); };
+      sendReset.onclick = () => {
+        const email = document.getElementById('forgot-email').value.trim();
+        if(!email) return alert("Please enter your email address.");
+        alert("If this email exists in our system, a reset link will be sent to: " + email);
+        forgotModal.classList.remove('open');
+      };
+
+      btnLogin.addEventListener('click', () => openModal(false));
+      btnRegister.addEventListener('click', () => openModal(true));
+      if(btnCtaRegister) btnCtaRegister.addEventListener('click', () => openModal(true));
+      closeBtn.addEventListener('click', closeModal);
+      tabLogin.addEventListener('click', showLoginTab);
+      tabRegister.addEventListener('click', showRegisterTab);
+      modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+
+      // ✅ Fix redirect issue — close modal then allow normal submit
+      formLogin.addEventListener('submit', () => closeModal());
+
+      // ✅ Password match check for register
+      formRegister.addEventListener('submit', (e) => {
+        if(regPassword.value !== regConfirmPassword.value){
+          e.preventDefault();
+          alert('Passwords do not match.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
